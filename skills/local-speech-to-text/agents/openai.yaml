@@ -1,0 +1,4 @@
+interface:
+  display_name: "Speech and Video Transcription"
+  short_description: "Transcribe and summarize local files or video links"
+  default_prompt: "Use $local-speech-to-text to transcribe the provided media or video link and create a source-linked summary."

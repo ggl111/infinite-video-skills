@@ -1,0 +1,4 @@
+interface:
+  display_name: "Open Video yt-dlp"
+  short_description: "Inspect and download permitted online media."
+  default_prompt: "Use yt-dlp to inspect metadata or download permitted online media sources."

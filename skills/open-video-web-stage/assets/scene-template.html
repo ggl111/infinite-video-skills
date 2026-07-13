@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Editorial Signal Scene</title>
+  <style>
+    :root {
+      --paper: #f2f2ee;
+      --ink: #101112;
+      --muted: #686b6f;
+      --line: #c9cac5;
+      --signal: #f04432;
+      --mint: #19a974;
+      --yellow: #e5c83d;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    #scene-content{position:absolute;inset:80px 80px 160px;overflow:hidden}
+
+    .topbar {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 58px;
+      display: grid;
+      grid-template-columns: 210px 1fr 360px;
+      align-items: start;
+      border-top: 5px solid var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .topbar > div { padding-top: 18px; }
+    .topbar__chapter { color: var(--signal); }
+    .topbar__brand { border-left: 1px solid var(--line); padding-left: 28px; }
+    .topbar__status { border-left: 1px solid var(--line); padding-left: 28px; }
+
+    .composition {
+      position: absolute;
+      inset: 92px 0 0;
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr) 360px;
+      min-height: 0;
+    }
+
+    .index {
+      position: relative;
+      border-right: 1px solid var(--line);
+      padding: 8px 28px 0 0;
+    }
+
+    .index__number {
+      display: block;
+      font-size: 166px;
+      font-weight: 800;
+      line-height: 0.82;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .index__label {
+      position: absolute;
+      left: 0;
+      bottom: 42px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .index__mark {
+      width: 34px;
+      height: 9px;
+      background: var(--signal);
+    }
+
+    .message {
+      min-width: 0;
+      padding: 36px 54px 0 58px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      color: var(--muted);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 42px;
+      height: 3px;
+      background: var(--mint);
+    }
+
+    .title-mask {
+      width: max-content;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .title-mask + .title-mask { margin-top: 8px; }
+
+    .title {
+      margin: 0;
+      width: max-content;
+      max-width: 100%;
+      font-size: 112px;
+      font-weight: 800;
+      line-height: 0.96;
+      white-space: nowrap;
+    }
+
+    .title--signal {
+      padding: 5px 18px 12px;
+      background: var(--signal);
+      color: var(--white);
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 34px 0 0;
+      color: #303235;
+      font-size: 27px;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .flow {
+      position: relative;
+      margin-top: auto;
+      padding: 24px 0 42px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--ink);
+    }
+
+    .flow__progress {
+      position: absolute;
+      top: -4px;
+      left: 0;
+      width: 0;
+      height: 7px;
+      background: var(--signal);
+      transform-origin: left center;
+    }
+
+    .flow__item {
+      min-width: 0;
+      padding-right: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .flow__item strong {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--ink);
+      font-size: 21px;
+    }
+
+    .signal {
+      position: relative;
+      overflow: hidden;
+      padding: 36px 30px 32px;
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .signal__eyebrow {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 17px;
+      border-bottom: 1px solid #45474a;
+      color: #b7b9bc;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .signal__number {
+      display: block;
+      margin: 34px 0 28px;
+      color: var(--yellow);
+      font-size: 152px;
+      font-weight: 800;
+      line-height: 0.78;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .signal__steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid #45474a;
+    }
+
+    .signal-step {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      align-items: center;
+      min-height: 66px;
+      border-bottom: 1px solid #45474a;
+    }
+
+    .signal-step__code {
+      color: var(--signal);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .signal-step__label {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .signal-step__meta {
+      color: #8f9296;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .signal__footer {
+      position: absolute;
+      left: 30px;
+      right: 30px;
+      bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #9b9da0;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .signal__pulse {
+      width: 10px;
+      height: 10px;
+      background: var(--mint);
+    }
+  </style>
+</head>
+<body>
+  <main id="scene-content">
+    <header class="topbar">
+      <div class="topbar__chapter" data-bind="chapter">01 / SYSTEM</div>
+      <div class="topbar__brand" data-bind="brand">INFINITE CREATION</div>
+      <div class="topbar__status" data-bind="status">LIVE PRODUCTION</div>
+    </header>
+
+    <section class="composition">
+      <aside class="index">
+        <span class="index__number" data-bind="index">01</span>
+        <div class="index__label">
+          <span class="index__mark"></span>
+          <span data-bind="indexLabel">ONE CLEAR IDEA</span>
+        </div>
+      </aside>
+
+      <div class="message">
+        <div class="kicker" data-bind="kicker">CREATIVE OPERATING SYSTEM</div>
+        <div class="title-mask"><h1 class="title" data-bind="titleA">从一句需求</h1></div>
+        <div class="title-mask"><h1 class="title title--signal" data-bind="titleB">到完整成片</h1></div>
+        <p class="lead" data-bind="lead">文案、声音、画面，沿同一条流程并行推进。</p>
+
+        <div class="flow">
+          <div class="flow__progress"></div>
+          <div class="flow__item"><strong data-flow-label>文案</strong><span data-flow-meta>确认方向</span></div>
+          <div class="flow__item"><strong data-flow-label>声音</strong><span data-flow-meta>锁定节奏</span></div>
+          <div class="flow__item"><strong data-flow-label>画面</strong><span data-flow-meta>同步发生</span></div>
+          <div class="flow__item"><strong data-flow-label>成片</strong><span data-flow-meta>统一交付</span></div>
+        </div>
+      </div>
+
+      <aside class="signal">
+        <div class="signal__eyebrow"><span>PRODUCTION SIGNAL</span><span data-bind="signalCode">A-01</span></div>
+        <span class="signal__number" data-bind="signalNumber">04</span>
+        <ol class="signal__steps">
+          <li class="signal-step"><span class="signal-step__code">01</span><span class="signal-step__label">文案</span><span class="signal-step__meta">READY</span></li>
+          <li class="signal-step"><span class="signal-step__code">02</span><span class="signal-step__label">声音</span><span class="signal-step__meta">SYNC</span></li>
+          <li class="signal-step"><span class="signal-step__code">03</span><span class="signal-step__label">画面</span><span class="signal-step__meta">BUILD</span></li>
+          <li class="signal-step"><span class="signal-step__code">04</span><span class="signal-step__label">成片</span><span class="signal-step__meta">DONE</span></li>
+        </ol>
+        <div class="signal__footer"><span data-bind="footer">ONE FLOW / ONE RESULT</span><span class="signal__pulse"></span></div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    // Edit this object only. Keep both title lines short enough to remain on one line.
+    const SCENE = {
+      chapter: "01 / SYSTEM",
+      brand: "INFINITE CREATION",
+      status: "LIVE PRODUCTION",
+      index: "01",
+      indexLabel: "ONE CLEAR IDEA",
+      kicker: "CREATIVE OPERATING SYSTEM",
+      titleA: "从一句需求",
+      titleB: "到完整成片",
+      lead: "文案、声音、画面，沿同一条流程并行推进。",
+      signalCode: "A-01",
+      signalNumber: "04",
+      footer: "ONE FLOW / ONE RESULT",
+      steps: [
+        { code: "01", label: "文案", meta: "READY" },
+        { code: "02", label: "声音", meta: "SYNC" },
+        { code: "03", label: "画面", meta: "BUILD" },
+        { code: "04", label: "成片", meta: "DONE" }
+      ],
+      flow: [
+        { label: "文案", meta: "确认方向" },
+        { label: "声音", meta: "锁定节奏" },
+        { label: "画面", meta: "同步发生" },
+        { label: "成片", meta: "统一交付" }
+      ]
+    };
+
+    const clamp = (value) => Math.max(0, Math.min(1, value));
+    const range = (progress, start, end) => clamp((progress - start) / (end - start));
+    const easeOut = (value) => 1 - Math.pow(1 - value, 4);
+    const bind = (key, value) => {
+      const element = document.querySelector(`[data-bind="${key}"]`);
+      if (element) element.textContent = value;
+    };
+
+    Object.entries(SCENE).forEach(([key, value]) => {
+      if (typeof value === "string") bind(key, value);
+    });
+
+    document.querySelectorAll(".signal-step").forEach((element, index) => {
+      const step = SCENE.steps[index];
+      if (!step) return;
+      element.querySelector(".signal-step__code").textContent = step.code;
+      element.querySelector(".signal-step__label").textContent = step.label;
+      element.querySelector(".signal-step__meta").textContent = step.meta;
+    });
+
+    document.querySelectorAll(".flow__item").forEach((element, index) => {
+      const item = SCENE.flow[index];
+      if (!item) return;
+      element.querySelector("[data-flow-label]").textContent = item.label;
+      element.querySelector("[data-flow-meta]").textContent = item.meta;
+    });
+
+    const elements = {
+      topbar: document.querySelector(".topbar"),
+      index: document.querySelector(".index"),
+      indexNumber: document.querySelector(".index__number"),
+      kicker: document.querySelector(".kicker"),
+      titles: [...document.querySelectorAll(".title")],
+      lead: document.querySelector(".lead"),
+      flow: document.querySelector(".flow"),
+      flowProgress: document.querySelector(".flow__progress"),
+      flowItems: [...document.querySelectorAll(".flow__item")],
+      signal: document.querySelector(".signal"),
+      signalNumber: document.querySelector(".signal__number"),
+      signalSteps: [...document.querySelectorAll(".signal-step")],
+      pulse: document.querySelector(".signal__pulse")
+    };
+
+    window.renderScene = function renderScene(progress) {
+      const p = clamp(Number(progress) || 0);
+      const topIn = easeOut(range(p, 0, 0.16));
+      const indexIn = easeOut(range(p, 0.03, 0.24));
+      const kickerIn = easeOut(range(p, 0.08, 0.26));
+      const titleAIn = easeOut(range(p, 0.12, 0.32));
+      const titleBIn = easeOut(range(p, 0.18, 0.4));
+      const leadIn = easeOut(range(p, 0.3, 0.48));
+      const signalIn = easeOut(range(p, 0.12, 0.38));
+      const flowIn = easeOut(range(p, 0.42, 0.64));
+
+      elements.topbar.style.opacity = String(0.35 + topIn * 0.65);
+      elements.topbar.style.transform = `translateY(${(1 - topIn) * -18}px)`;
+      elements.index.style.opacity = String(0.18 + indexIn * 0.82);
+      elements.indexNumber.style.transform = `translateX(${(1 - indexIn) * -72}px)`;
+      elements.kicker.style.opacity = String(kickerIn);
+      elements.kicker.style.transform = `translateX(${(1 - kickerIn) * -34}px)`;
+
+      elements.titles[0].style.opacity = String(titleAIn);
+      elements.titles[0].style.transform = `translateY(${(1 - titleAIn) * 90}px)`;
+      elements.titles[1].style.opacity = String(titleBIn);
+      elements.titles[1].style.transform = `translateY(${(1 - titleBIn) * 96}px)`;
+      elements.lead.style.opacity = String(leadIn);
+      elements.lead.style.transform = `translateY(${(1 - leadIn) * 24}px)`;
+
+      elements.signal.style.transform = `translateX(${(1 - signalIn) * 110}px)`;
+      elements.signalNumber.style.opacity = String(signalIn);
+      elements.signalNumber.style.transform = `translateY(${(1 - signalIn) * 42}px)`;
+
+      elements.signalSteps.forEach((element, index) => {
+        const stepIn = easeOut(range(p, 0.28 + index * 0.055, 0.48 + index * 0.055));
+        element.style.opacity = String(stepIn);
+        element.style.transform = `translateX(${(1 - stepIn) * 24}px)`;
+      });
+
+      elements.flow.style.opacity = String(flowIn);
+      elements.flowProgress.style.width = `${easeOut(range(p, 0.48, 0.9)) * 100}%`;
+      elements.flowItems.forEach((element, index) => {
+        const itemIn = easeOut(range(p, 0.46 + index * 0.055, 0.66 + index * 0.055));
+        element.style.opacity = String(itemIn);
+        element.style.transform = `translateY(${(1 - itemIn) * 16}px)`;
+      });
+
+      const pulse = 0.72 + range(p, 0.7, 0.88) * 0.28;
+      elements.pulse.style.transform = `scale(${pulse})`;
+      document.documentElement.dataset.sceneProgress = p.toFixed(3);
+    };
+
+    const query = new URLSearchParams(window.location.search).get("progress");
+    window.renderScene(query === null ? 0 : Number(query));
+  </script>
+</body>
+</html>

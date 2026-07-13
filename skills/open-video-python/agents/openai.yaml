@@ -1,0 +1,4 @@
+interface:
+  display_name: "Open Video Python"
+  short_description: "Render frames and analyze media with Python."
+  default_prompt: "Use Python video libraries to render frames, analyze media, or build project-specific video scripts."

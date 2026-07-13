@@ -1,0 +1,13 @@
+{
+  "schema": "voxcpm2-voice-profile/v1",
+  "id": "default",
+  "label": "温柔知性女声",
+  "mode": "voice_clone",
+  "model": "VoxCPM2",
+  "referenceAudio": "reference.wav",
+  "referenceText": "reference.txt",
+  "control": "成年中国女性，温柔知性，普通话标准，中低音，语速舒缓但不拖沓，声音自然松弛，少气声，不使用播音腔，适合长篇科技讲解",
+  "sampleRate": 48000,
+  "channels": 1,
+  "sourceCandidateId": "A"
+}

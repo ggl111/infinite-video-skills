@@ -1,0 +1,4 @@
+interface:
+  display_name: "Local Text to Speech"
+  short_description: "Generate local speech and sentence-timed subtitles with VoxCPM2"
+  default_prompt: "Use $local-text-to-speech to synthesize local segmented narration with WAV, SRT, and timing JSON. For video work, put generated narration in the supplied project root while keeping reusable voice profiles and samples in this Skill's assets/voices directory."

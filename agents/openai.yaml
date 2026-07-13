@@ -1,0 +1,4 @@
+interface:
+  display_name: "Local Video Production"
+  short_description: "Schedule local HTML scenes, narration, rendering, and QA"
+  default_prompt: "Use $local-video-production to produce one verified narrated MP4. Keep subtitle text and local timing in each shot Markdown file. Run project TTS deterministically on the main Agent while dispatching every HTML shot to open-video-web-stage-agent with explicit model gpt-5.6-terra and reasoning_effort high; never use a generic Agent or inherit the global model. Let code build the unified timeline, temporary SRT, render, and QA. Do not persist per-shot SRT, JSON, runtime copies, or logs."

@@ -1,0 +1,17 @@
+.venv/
+models/
+runtime/
+node_modules/
+__pycache__/
+*.pyc
+*.wav
+*.mp3
+*.mp4
+*.webm
+*.mov
+*.mkv
+*.exe
+*.dll
+*.zip
+*.log
+.env

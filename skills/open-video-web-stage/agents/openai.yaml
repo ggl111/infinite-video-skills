@@ -1,0 +1,4 @@
+interface:
+  display_name: "Open Video Web Stage"
+  short_description: "Build and validate deterministic HTML video scenes"
+  default_prompt: "Use $open-video-web-stage to create deterministic 1920x1080 HTML scenes from the fixed subtitle-safe template and validate them before rendering."

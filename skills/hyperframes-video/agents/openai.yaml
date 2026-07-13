@@ -1,0 +1,4 @@
+interface:
+  display_name: "HyperFrames Video"
+  short_description: "Assemble animated HTML scenes and render MP4"
+  default_prompt: "Use $hyperframes-video to assemble validated HTML scenes with narration and subtitles using local GSAP, then render one HyperFrames MP4."

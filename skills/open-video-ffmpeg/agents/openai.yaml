@@ -1,0 +1,4 @@
+interface:
+  display_name: "Open Video FFmpeg"
+  short_description: "Inspect, encode, mux, and verify local video."
+  default_prompt: "Use FFmpeg and ffprobe to inspect, encode, mux, or verify local video files."
